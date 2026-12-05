@@ -325,7 +325,7 @@
                     <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-6">
                         <div class="border-b border-slate-100 pb-3 flex items-center justify-between">
                             <h3 class="text-lg font-bold text-sky-900 flex items-center gap-2">
-                                <i data-lucide="smartphone" class="w-5 h-5 text-sky-600"></i> Dimensión 1: Uso Dependiente del Celular
+                                <i data-lucide="smartphone" class="w-5 h-5 text-sky-60"></i> Dimensión 1: Uso Dependiente del Celular
                             </h3>
                             <span class="text-xs font-medium px-2.5 py-1 bg-sky-100 text-sky-800 rounded-full">Ítems 1 al 12</span>
                         </div>
@@ -426,15 +426,11 @@
                         </button>
                         <button type="button" onclick="sendViaWhatsApp()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-4 py-3 rounded-xl flex items-center justify-center gap-2 cursor-pointer transition">
                             <i data-lucide="message-circle" class="w-4 h-4"></i>
-                            <span>Enviar resumen por WhatsApp</span>
+                            <span>Enviar PDF por WhatsApp</span>
                         </button>
-                        <button type="button" onclick="downloadCurrentPdf()" class="bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold px-4 py-3 rounded-xl flex items-center justify-center gap-2 cursor-pointer transition">
+                        <button type="button" onclick="downloadCurrentPdf()" class="sm:col-span-2 bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold px-4 py-3 rounded-xl flex items-center justify-center gap-2 cursor-pointer transition">
                             <i data-lucide="download" class="w-4 h-4"></i>
                             <span>Descargar PDF nuevamente</span>
-                        </button>
-                        <button type="button" onclick="openMailFallback()" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold px-4 py-3 rounded-xl flex items-center justify-center gap-2 cursor-pointer transition">
-                            <i data-lucide="mail" class="w-4 h-4"></i>
-                            <span>Abrir app de Correo</span>
                         </button>
                     </div>
                 </div>
@@ -589,7 +585,7 @@
         // CONFIGURACIÓN DE ENVÍO, WHATSAPP, ONEDRIVE/WEBHOOK Y CLAVE
         // ==========================================================
         const RECIPIENT_EMAIL = "kathyarequena8@gmail.com";
-        const WHATSAPP_NUMBER = ""; // Opcional: coloca código de país + número sin '+' ni espacios, ej. "51987654321"
+        const WHATSAPP_NUMBER = "51928314752"; // Número configurado: +51 928314752
         const WEBHOOK_URL = "";     // Opcional: pega aquí tu URL de Power Automate (OneDrive), Google Apps Script o EmailJS webhook
         const ADMIN_PASSWORD = "CUCRA2026"; // Cambia esta clave por la clave secreta de tu carpeta
         const VAULT_STORAGE_KEY = "cucra24_vault_records_v1";
@@ -976,16 +972,39 @@
                 }
             } else {
                 downloadCurrentPdf();
-                alert("En este navegador se descargó el PDF; puedes adjuntarlo manualmente desde WhatsApp o Correo.");
+                alert("En este navegador se descargó el PDF; puedes adjuntarlo manualmente desde WhatsApp.");
             }
         }
 
-        function sendViaWhatsApp() {
+        async function sendViaWhatsApp() {
             if (!lastSubmissionData) return;
-            const text = encodeURIComponent(buildShortSummary(lastSubmissionData));
-            const url = WHATSAPP_NUMBER
-                ? `https://wa.me/${WHATSAPP_NUMBER}?text=${text}`
-                : `https://wa.me/?text=${text}`;
+
+            // Si estamos en móvil (Android / iPhone) con soporte de compartir archivos (Web Share API Level 2),
+            // adjuntamos el archivo PDF real directamente para enviarlo por WhatsApp al +51 928314752
+            if (lastPdfBlob && lastPdfFilename) {
+                const file = new File([lastPdfBlob], lastPdfFilename, { type: "application/pdf" });
+                if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                    try {
+                        await navigator.share({
+                            title: `Reporte CUCRA-24 - ${lastSubmissionData.name}`,
+                            text: `Envío de reporte PDF CUCRA-24 (${lastSubmissionData.name}) al +51 928314752`,
+                            files: [file]
+                        });
+                        return;
+                    } catch (err) {
+                        if (err && err.name === "AbortError") return;
+                        console.log("Fallback a enlace directo de WhatsApp:", err);
+                    }
+                }
+            }
+
+            // En navegadores de escritorio (PC/Mac): descarga el PDF y abre el chat directo con +51 928314752
+            downloadCurrentPdf();
+            const text = encodeURIComponent(
+                `Hola, adjunto mi reporte PDF del Cuestionario CUCRA-24:\n\n` +
+                buildShortSummary(lastSubmissionData)
+            );
+            const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${text}`;
             window.open(url, "_blank", "noopener,noreferrer");
         }
 
@@ -999,13 +1018,6 @@
             a.click();
             document.body.removeChild(a);
             setTimeout(() => URL.revokeObjectURL(url), 3000);
-        }
-
-        function openMailFallback() {
-            if (!lastSubmissionData) return;
-            const subject = encodeURIComponent(`CUESTIONARIO CUCRA-24 COMPLETADO - ${lastSubmissionData.name}`);
-            const body = encodeURIComponent(buildShortSummary(lastSubmissionData));
-            window.location.href = `mailto:${RECIPIENT_EMAIL}?subject=${subject}&body=${body}`;
         }
 
         // ==========================================================
