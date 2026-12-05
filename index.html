@@ -187,7 +187,7 @@
                                         <span class="ml-2 text-sm font-semibold text-slate-700">Sí</span>
                                     </label>
                                     <label class="inline-flex items-center cursor-pointer">
-                                        <input type="radio" name="agreeStudy" value="NO" onchange="handleConsentNo()" class="w-4 h-4 text-rose-600 focus:ring-rose-500">
+                                        <input type="radio" name="agreeStudy" value="NO" onchange="handleConsentNo()" class="w-4 h-4 text-rose-600 focus:ring-sky-500">
                                         <span class="ml-2 text-sm font-semibold text-slate-700">No</span>
                                     </label>
                                 </div>
@@ -222,7 +222,7 @@
                                 <span class="ml-2 text-sm font-semibold text-slate-700">Sí</span>
                             </label>
                             <label class="inline-flex items-center cursor-pointer">
-                                <input type="radio" name="criteria_physio" value="NO" class="w-4 h-4 text-rose-600 focus:ring-rose-500" onchange="evaluateCriteria()">
+                                <input type="radio" name="criteria_physio" value="NO" class="w-4 h-4 text-rose-600 focus:ring-sky-500" onchange="evaluateCriteria()">
                                 <span class="ml-2 text-sm font-semibold text-slate-700">No</span>
                             </label>
                         </div>
@@ -232,7 +232,7 @@
                         <p class="font-medium text-slate-800 text-sm sm:text-base">2. ¿Has tenido alguna lesión dentro de los últimos 6 meses que genere incapacidad (fracturas, cirugías, roturas de ligamentos y desgarros musculares)?</p>
                         <div class="flex items-center gap-6">
                             <label class="inline-flex items-center cursor-pointer">
-                                <input type="radio" name="criteria_injury" value="SI" class="w-4 h-4 text-rose-600 focus:ring-rose-500" onchange="evaluateCriteria()">
+                                <input type="radio" name="criteria_injury" value="SI" class="w-4 h-4 text-rose-600 focus:ring-sky-500" onchange="evaluateCriteria()">
                                 <span class="ml-2 text-sm font-semibold text-slate-700">Sí</span>
                             </label>
                             <label class="inline-flex items-center cursor-pointer">
@@ -246,7 +246,7 @@
                         <p class="font-medium text-slate-800 text-sm sm:text-base">3. ¿Presentas trastorno genético de Síndrome de Klippel-Feil?</p>
                         <div class="flex items-center gap-6">
                             <label class="inline-flex items-center cursor-pointer">
-                                <input type="radio" name="criteria_klippel" value="SI" class="w-4 h-4 text-rose-600 focus:ring-rose-500" onchange="evaluateCriteria()">
+                                <input type="radio" name="criteria_klippel" value="SI" class="w-4 h-4 text-rose-600 focus:ring-sky-500" onchange="evaluateCriteria()">
                                 <span class="ml-2 text-sm font-semibold text-slate-700">Sí</span>
                             </label>
                             <label class="inline-flex items-center cursor-pointer">
@@ -264,7 +264,7 @@
                                 <span class="ml-2 text-sm font-semibold text-slate-700">Sí</span>
                             </label>
                             <label class="inline-flex items-center cursor-pointer">
-                                <input type="radio" name="criteria_phone_year" value="NO" class="w-4 h-4 text-rose-600 focus:ring-rose-500" onchange="evaluateCriteria()">
+                                <input type="radio" name="criteria_phone_year" value="NO" class="w-4 h-4 text-rose-600 focus:ring-sky-500" onchange="evaluateCriteria()">
                                 <span class="ml-2 text-sm font-semibold text-slate-700">No</span>
                             </label>
                         </div>
@@ -325,7 +325,7 @@
                     <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-6">
                         <div class="border-b border-slate-100 pb-3 flex items-center justify-between">
                             <h3 class="text-lg font-bold text-sky-900 flex items-center gap-2">
-                                <i data-lucide="smartphone" class="w-5 h-5 text-sky-60"></i> Dimensión 1: Uso Dependiente del Celular
+                                <i data-lucide="smartphone" class="w-5 h-5 text-sky-600"></i> Dimensión 1: Uso Dependiente del Celular
                             </h3>
                             <span class="text-xs font-medium px-2.5 py-1 bg-sky-100 text-sky-800 rounded-full">Ítems 1 al 12</span>
                         </div>
@@ -420,15 +420,11 @@
                 <div class="max-w-xl mx-auto bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-3 text-left">
                     <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Opciones de envío y respaldo (Compatible con iPhone y Android)</p>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-                        <button type="button" onclick="sharePdfNative()" class="bg-sky-700 hover:bg-sky-800 text-white text-xs font-semibold px-4 py-3 rounded-xl flex items-center justify-center gap-2 cursor-pointer transition">
-                            <i data-lucide="share-2" class="w-4 h-4"></i>
-                            <span>Compartir PDF (iPhone / Móvil)</span>
-                        </button>
                         <button type="button" onclick="sendViaWhatsApp()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-4 py-3 rounded-xl flex items-center justify-center gap-2 cursor-pointer transition">
                             <i data-lucide="message-circle" class="w-4 h-4"></i>
-                            <span>Enviar PDF por WhatsApp</span>
+                            <span>Enviar PDF por WhatsApp (+51 928314752)</span>
                         </button>
-                        <button type="button" onclick="downloadCurrentPdf()" class="sm:col-span-2 bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold px-4 py-3 rounded-xl flex items-center justify-center gap-2 cursor-pointer transition">
+                        <button type="button" onclick="downloadCurrentPdf()" class="bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold px-4 py-3 rounded-xl flex items-center justify-center gap-2 cursor-pointer transition">
                             <i data-lucide="download" class="w-4 h-4"></i>
                             <span>Descargar PDF nuevamente</span>
                         </button>
@@ -585,7 +581,7 @@
         // CONFIGURACIÓN DE ENVÍO, WHATSAPP, ONEDRIVE/WEBHOOK Y CLAVE
         // ==========================================================
         const RECIPIENT_EMAIL = "kathyarequena8@gmail.com";
-        const WHATSAPP_NUMBER = "51928314752"; // Número configurado: +51 928314752
+        const WHATSAPP_NUMBER = "51928314752"; // Número destino: +51 928314752
         const WEBHOOK_URL = "";     // Opcional: pega aquí tu URL de Power Automate (OneDrive), Google Apps Script o EmailJS webhook
         const ADMIN_PASSWORD = "CUCRA2026"; // Cambia esta clave por la clave secreta de tu carpeta
         const VAULT_STORAGE_KEY = "cucra24_vault_records_v1";
@@ -933,7 +929,7 @@
             if (synced) {
                 statusEl.innerText = "✓ Enviado automáticamente al servidor/carpeta configurada.";
             } else {
-                statusEl.innerText = "✓ Guardado en la carpeta interna de la app y PDF listo para descargar o compartir.";
+                statusEl.innerText = "✓ Guardado en la carpeta interna de la app y PDF listo para descargar o enviar.";
             }
 
             submitBtn.disabled = false;
@@ -954,55 +950,15 @@
             );
         }
 
-        async function sharePdfNative() {
-            if (!lastPdfBlob || !lastPdfFilename) {
-                alert("Primero debe completar el cuestionario para generar el PDF.");
-                return;
-            }
-            const file = new File([lastPdfBlob], lastPdfFilename, { type: "application/pdf" });
-            if (navigator.canShare && navigator.canShare({ files: [file] })) {
-                try {
-                    await navigator.share({
-                        title: "Reporte CUCRA-24",
-                        text: buildShortSummary(lastSubmissionData),
-                        files: [file]
-                    });
-                } catch (err) {
-                    console.log("Compartir cancelado o no soportado:", err);
-                }
-            } else {
-                downloadCurrentPdf();
-                alert("En este navegador se descargó el PDF; puedes adjuntarlo manualmente desde WhatsApp.");
-            }
-        }
-
-        async function sendViaWhatsApp() {
+        function sendViaWhatsApp() {
             if (!lastSubmissionData) return;
-
-            // Si estamos en móvil (Android / iPhone) con soporte de compartir archivos (Web Share API Level 2),
-            // adjuntamos el archivo PDF real directamente para enviarlo por WhatsApp al +51 928314752
             if (lastPdfBlob && lastPdfFilename) {
-                const file = new File([lastPdfBlob], lastPdfFilename, { type: "application/pdf" });
-                if (navigator.canShare && navigator.canShare({ files: [file] })) {
-                    try {
-                        await navigator.share({
-                            title: `Reporte CUCRA-24 - ${lastSubmissionData.name}`,
-                            text: `Envío de reporte PDF CUCRA-24 (${lastSubmissionData.name}) al +51 928314752`,
-                            files: [file]
-                        });
-                        return;
-                    } catch (err) {
-                        if (err && err.name === "AbortError") return;
-                        console.log("Fallback a enlace directo de WhatsApp:", err);
-                    }
-                }
+                downloadCurrentPdf();
             }
-
-            // En navegadores de escritorio (PC/Mac): descarga el PDF y abre el chat directo con +51 928314752
-            downloadCurrentPdf();
             const text = encodeURIComponent(
-                `Hola, adjunto mi reporte PDF del Cuestionario CUCRA-24:\n\n` +
-                buildShortSummary(lastSubmissionData)
+                `Hola, envío el reporte del Cuestionario CUCRA-24:\n\n` +
+                buildShortSummary(lastSubmissionData) +
+                `\n\n(Archivo PDF descargado: ${lastPdfFilename || 'Reporte_CUCRA24.pdf'})`
             );
             const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${text}`;
             window.open(url, "_blank", "noopener,noreferrer");
