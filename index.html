@@ -2,7 +2,9 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <title>Relación entre el tiempo de uso del celular y el ángulo de flexión cervical en jóvenes universitarios de la carrera de terapia física en Lima, Perú</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -16,6 +18,7 @@
         body {
             font-family: 'Inter', sans-serif;
             background-color: #f8fafc;
+            -webkit-tap-highlight-color: transparent;
         }
         @media print {
             .no-print { display: none !important; }
@@ -26,7 +29,7 @@
         }
         .print-only { display: none; }
         .modal-backdrop {
-            background-color: rgba(15, 23, 42, 0.6);
+            background-color: rgba(15, 23, 42, 0.65);
             backdrop-filter: blur(4px);
         }
     </style>
@@ -46,9 +49,15 @@
                     </h1>
                 </div>
             </div>
-            <div class="flex items-center gap-2 bg-slate-800/80 px-3.5 py-2 rounded-xl border border-sky-500/30 text-xs font-medium text-sky-200 shrink-0">
-                <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400"></i>
-                <span>Evaluación Confidencial & Académica</span>
+            <div class="flex flex-wrap items-center justify-center gap-2 shrink-0">
+                <div class="flex items-center gap-2 bg-slate-800/80 px-3.5 py-2 rounded-xl border border-sky-500/30 text-xs font-medium text-sky-200">
+                    <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400"></i>
+                    <span>Evaluación Confidencial & Académica</span>
+                </div>
+                <button type="button" onclick="openVaultLoginModal()" class="flex items-center gap-1.5 bg-indigo-600/90 hover:bg-indigo-600 px-3.5 py-2 rounded-xl border border-indigo-400/40 text-xs font-semibold text-white transition cursor-pointer">
+                    <i data-lucide="folder-lock" class="w-4 h-4"></i>
+                    <span>Carpeta / Clave</span>
+                </button>
             </div>
         </div>
     </header>
@@ -99,19 +108,16 @@
                 </div>
 
                 <form id="form-personal-data" class="grid grid-cols-1 md:grid-cols-2 gap-6" onsubmit="event.preventDefault(); validateSection1();">
-                    <!-- Nombre Completo -->
                     <div class="md:col-span-2">
                         <label for="fullName" class="block text-sm font-medium text-slate-700 mb-1">Apellidos y Nombres Completos <span class="text-rose-500">*</span></label>
                         <input type="text" id="fullName" required placeholder="Ej. Pérez Gómez, María Elena" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-sky-500 focus:border-sky-500 transition-colors text-sm">
                     </div>
 
-                    <!-- Edad -->
                     <div>
                         <label for="age" class="block text-sm font-medium text-slate-700 mb-1">Edad (años) <span class="text-rose-500">*</span></label>
                         <input type="number" id="age" min="15" max="80" required placeholder="Ej. 21" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-sky-500 focus:border-sky-500 transition-colors text-sm">
                     </div>
 
-                    <!-- Sexo -->
                     <div>
                         <label for="gender" class="block text-sm font-medium text-slate-700 mb-1">Sexo <span class="text-rose-500">*</span></label>
                         <select id="gender" required class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-sky-500 focus:border-sky-500 transition-colors text-sm bg-white">
@@ -121,7 +127,6 @@
                         </select>
                     </div>
 
-                    <!-- Ciclo de Estudio -->
                     <div>
                         <label for="academicCycle" class="block text-sm font-medium text-slate-700 mb-1">Ciclo de Estudio <span class="text-rose-500">*</span></label>
                         <select id="academicCycle" required class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-sky-500 focus:border-sky-500 transition-colors text-sm bg-white">
@@ -139,13 +144,11 @@
                         </select>
                     </div>
 
-                    <!-- Número de Celular -->
                     <div>
                         <label for="phoneNumber" class="block text-sm font-medium text-slate-700 mb-1">Número de celular <span class="text-rose-500">*</span></label>
                         <input type="tel" id="phoneNumber" required placeholder="Ej. 987654321" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-sky-500 focus:border-sky-500 transition-colors text-sm">
                     </div>
 
-                    <!-- Correo Electrónico -->
                     <div class="md:col-span-2">
                         <label for="userEmail" class="block text-sm font-medium text-slate-700 mb-1">Correo electrónico <span class="text-rose-500">*</span></label>
                         <input type="email" id="userEmail" required placeholder="ejemplo@correo.com" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-sky-500 focus:border-sky-500 transition-colors text-sm">
@@ -159,7 +162,6 @@
                             </h3>
                         </div>
 
-                        <!-- Botón para ver consentimiento -->
                         <div>
                             <button type="button" onclick="openConsentModal()" class="bg-sky-700 hover:bg-sky-800 text-white text-xs font-semibold px-4 py-2.5 rounded-lg transition-all flex items-center gap-2 shadow-sm cursor-pointer">
                                 <i data-lucide="file-text" class="w-4 h-4"></i>
@@ -167,19 +169,16 @@
                             </button>
                         </div>
 
-                        <!-- Opciones habilitadas tras la interacción -->
                         <div id="consent-checkbox-container" class="space-y-3 pt-2 opacity-50 pointer-events-none transition-all">
                             <p class="text-xs text-amber-700 font-medium italic" id="consent-warning-msg">
                                 * Debe hacer clic en "Revisar Consentimiento Informado (PDF)" y confirmar la revisión para habilitar las opciones de aceptación.
                             </p>
-                            
-                            <!-- Checkbox 1 -->
+
                             <label class="flex items-start gap-3 cursor-pointer">
                                 <input type="checkbox" id="checkReadConsent" onchange="checkConsentState()" class="w-4 h-4 text-sky-600 rounded border-slate-300 mt-0.5">
                                 <span class="text-sm font-medium text-slate-700">He leído el consentimiento informado</span>
                             </label>
 
-                            <!-- Checkbox 2 / Radio Si-No -->
                             <div class="space-y-2">
                                 <p class="text-sm font-medium text-slate-700">¿Estoy de acuerdo en formar parte del estudio?</p>
                                 <div class="flex items-center gap-6">
@@ -215,7 +214,6 @@
                 </div>
 
                 <div class="space-y-6">
-                    <!-- Pregunta 1 -->
                     <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
                         <p class="font-medium text-slate-800 text-sm sm:text-base">1. ¿Eres estudiante de la carrera de Fisioterapia?</p>
                         <div class="flex items-center gap-6">
@@ -230,7 +228,6 @@
                         </div>
                     </div>
 
-                    <!-- Pregunta 2 -->
                     <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
                         <p class="font-medium text-slate-800 text-sm sm:text-base">2. ¿Has tenido alguna lesión dentro de los últimos 6 meses que genere incapacidad (fracturas, cirugías, roturas de ligamentos y desgarros musculares)?</p>
                         <div class="flex items-center gap-6">
@@ -245,7 +242,6 @@
                         </div>
                     </div>
 
-                    <!-- Pregunta 3 -->
                     <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
                         <p class="font-medium text-slate-800 text-sm sm:text-base">3. ¿Presentas trastorno genético de Síndrome de Klippel-Feil?</p>
                         <div class="flex items-center gap-6">
@@ -260,7 +256,6 @@
                         </div>
                     </div>
 
-                    <!-- Pregunta 4 -->
                     <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
                         <p class="font-medium text-slate-800 text-sm sm:text-base">4. ¿El modelo de tu celular salió al mercado posterior al año 2017?</p>
                         <div class="flex items-center gap-6">
@@ -276,7 +271,6 @@
                     </div>
                 </div>
 
-                <!-- Banner de Bloqueo -->
                 <div id="exclusion-banner" class="hidden p-4 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 space-y-2">
                     <div class="flex items-center gap-2 font-bold text-amber-800">
                         <i data-lucide="alert-triangle" class="w-5 h-5 text-amber-600"></i>
@@ -292,7 +286,7 @@
                         <i data-lucide="arrow-left" class="w-4 h-4"></i>
                         <span>Anterior</span>
                     </button>
-                    
+
                     <button id="btn-to-cuestionario" type="button" disabled onclick="switchSection(3)" class="bg-slate-300 text-slate-500 font-medium px-6 py-2.5 rounded-lg transition-all flex items-center gap-2 cursor-not-allowed">
                         <span>Iniciar Cuestionario</span>
                         <i data-lucide="arrow-right" class="w-4 h-4"></i>
@@ -302,7 +296,6 @@
 
             <!-- APARTADO 3: CUESTIONARIO CUCRA-24 -->
             <section id="section-3" class="hidden space-y-8">
-                <!-- Header del cuestionario -->
                 <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 space-y-4">
                     <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-4">
                         <div>
@@ -317,7 +310,6 @@
                         </div>
                     </div>
 
-                    <!-- Progreso -->
                     <div class="space-y-1">
                         <div class="flex justify-between text-xs font-semibold text-slate-600">
                             <span>Progreso del Cuestionario</span>
@@ -329,10 +321,7 @@
                     </div>
                 </div>
 
-                <!-- Formulario CUCRA-24 Items -->
                 <form id="form-cucra" class="space-y-6" onsubmit="event.preventDefault(); finalizeAndSubmit();">
-                    
-                    <!-- Subescala 1 -->
                     <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-6">
                         <div class="border-b border-slate-100 pb-3 flex items-center justify-between">
                             <h3 class="text-lg font-bold text-sky-900 flex items-center gap-2">
@@ -343,7 +332,6 @@
                         <div class="space-y-6" id="dimension-1-container"></div>
                     </div>
 
-                    <!-- Subescala 2 -->
                     <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-6">
                         <div class="border-b border-slate-100 pb-3 flex items-center justify-between">
                             <h3 class="text-lg font-bold text-indigo-900 flex items-center gap-2">
@@ -363,19 +351,17 @@
                                 </h3>
                                 <p class="text-xs text-slate-500 mt-1">Indique el registro de tiempo en pantalla activa en su dispositivo.</p>
                             </div>
-                            
+
                             <button type="button" onclick="openGuideModal()" class="bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-300 font-semibold text-xs px-3.5 py-2 rounded-xl transition flex items-center gap-2 shrink-0 shadow-sm">
                                 <i data-lucide="help-circle" class="w-4 h-4 text-sky-600"></i>
                                 <span>📱 ¿Cómo ver mi tiempo de uso?</span>
                             </button>
                         </div>
 
-                        <!-- Pregunta 1: Hoy -->
                         <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-4">
                             <label class="block text-sm font-semibold text-slate-800">
                                 ¿Cuánto tiempo usaste el celular el día de hoy? <span class="text-rose-500">*</span>
                             </label>
-                            
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-md">
                                 <div>
                                     <label for="useHoursToday" class="block text-xs font-medium text-slate-600 mb-1">Horas el día de hoy</label>
@@ -388,12 +374,10 @@
                             </div>
                         </div>
 
-                        <!-- Pregunta 2: Semana -->
                         <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-4">
                             <label class="block text-sm font-semibold text-slate-800">
                                 ¿Cuánto tiempo usaste el celular en la semana? <span class="text-rose-500">*</span>
                             </label>
-                            
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-md">
                                 <div>
                                     <label for="useHoursWeek" class="block text-xs font-medium text-slate-600 mb-1">Horas en la semana</label>
@@ -407,14 +391,13 @@
                         </div>
                     </div>
 
-                    <!-- Botón Finalizar y Enviar -->
                     <div class="flex justify-between items-center pt-4">
                         <button type="button" onclick="switchSection(2)" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium px-5 py-2.5 rounded-lg transition-all flex items-center gap-2">
                             <i data-lucide="arrow-left" class="w-4 h-4"></i>
                             <span>Anterior</span>
                         </button>
-                        
-                        <button type="submit" class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold px-8 py-3 rounded-xl transition-all shadow-md hover:shadow-lg flex items-center gap-2 cursor-pointer">
+
+                        <button type="submit" id="btn-submit-survey" class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold px-8 py-3 rounded-xl transition-all shadow-md hover:shadow-lg flex items-center gap-2 cursor-pointer">
                             <i data-lucide="send" class="w-5 h-5"></i>
                             <span>Finalizar y enviar</span>
                         </button>
@@ -422,14 +405,38 @@
                 </form>
             </section>
 
-            <!-- SECCIÓN: GRACIAS POR PARTICIPAR -->
-            <section id="thanks-section" class="hidden bg-white rounded-2xl shadow-lg border border-slate-200 p-8 text-center space-y-6">
+            <!-- SECCIÓN: GRACIAS POR PARTICIPAR Y ACCIONES DE ENVÍO/COMPARTIR -->
+            <section id="thanks-section" class="hidden bg-white rounded-2xl shadow-lg border border-slate-200 p-6 sm:p-8 text-center space-y-6">
                 <div class="w-20 h-20 bg-emerald-100 rounded-full flex items-center justify-center mx-auto text-emerald-600">
                     <i data-lucide="heart" class="w-10 h-10"></i>
                 </div>
                 <div class="space-y-2">
                     <h2 class="text-3xl font-bold text-slate-900">¡Gracias por participar!</h2>
-                    <p class="text-slate-600 max-w-lg mx-auto">Tu valioso tiempo y respuestas han sido registrados correctamente para esta investigación académica.</p>
+                    <p class="text-slate-600 max-w-lg mx-auto">Tu valioso tiempo y respuestas han sido registrados correctamente y guardados en la carpeta interna de la investigación.</p>
+                    <p id="sync-status-msg" class="text-xs font-semibold text-sky-700"></p>
+                </div>
+
+                <!-- Opciones para iPhone / Móvil / Envío -->
+                <div class="max-w-xl mx-auto bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-3 text-left">
+                    <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Opciones de envío y respaldo (Compatible con iPhone y Android)</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                        <button type="button" onclick="sharePdfNative()" class="bg-sky-700 hover:bg-sky-800 text-white text-xs font-semibold px-4 py-3 rounded-xl flex items-center justify-center gap-2 cursor-pointer transition">
+                            <i data-lucide="share-2" class="w-4 h-4"></i>
+                            <span>Compartir PDF (iPhone / Móvil)</span>
+                        </button>
+                        <button type="button" onclick="sendViaWhatsApp()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-4 py-3 rounded-xl flex items-center justify-center gap-2 cursor-pointer transition">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i>
+                            <span>Enviar resumen por WhatsApp</span>
+                        </button>
+                        <button type="button" onclick="downloadCurrentPdf()" class="bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold px-4 py-3 rounded-xl flex items-center justify-center gap-2 cursor-pointer transition">
+                            <i data-lucide="download" class="w-4 h-4"></i>
+                            <span>Descargar PDF nuevamente</span>
+                        </button>
+                        <button type="button" onclick="openMailFallback()" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold px-4 py-3 rounded-xl flex items-center justify-center gap-2 cursor-pointer transition">
+                            <i data-lucide="mail" class="w-4 h-4"></i>
+                            <span>Abrir app de Correo</span>
+                        </button>
+                    </div>
                 </div>
             </section>
 
@@ -440,8 +447,7 @@
                     <p class="text-xs text-slate-600 mt-1">Investigación: Relación entre el tiempo de uso del celular y el ángulo de flexión cervical en jóvenes universitarios de la carrera de terapia física en Lima, Perú</p>
                     <p class="text-xs text-slate-500">Investigadora: Kathya Elizabeth Requena Robles (kathyarequena8@gmail.com)</p>
                 </div>
-                
-                <!-- Datos del Participante -->
+
                 <div class="bg-slate-50 p-4 rounded-xl border border-slate-300 space-y-1 text-xs">
                     <h3 class="font-bold text-slate-900 uppercase tracking-wider mb-2 border-b border-slate-200 pb-1">Datos Sociodemográficos</h3>
                     <p><strong>Nombres y Apellidos:</strong> <span id="pdf-name"></span></p>
@@ -451,7 +457,6 @@
                     <p class="pt-1 border-t border-slate-200 mt-1"><strong>Tiempo de uso diario (Hoy):</strong> <span id="pdf-use-today"></span> | <strong>Tiempo de uso semanal:</strong> <span id="pdf-use-week"></span></p>
                 </div>
 
-                <!-- Cuestionario Íntegro con Pregunta Completa y Respuesta -->
                 <div>
                     <h2 class="font-bold text-sm text-slate-900 border-b border-slate-400 pb-1 mb-3 uppercase tracking-wider">Cuestionario CUCRA-24 (Desarrollado Íntegramente)</h2>
                     <div id="pdf-answers-list" class="space-y-2 text-xs"></div>
@@ -461,7 +466,7 @@
         </div>
     </main>
 
-    <!-- MODAL CONSENTIMIENTO INFORMADO (VISOR DE PDF) -->
+    <!-- MODAL CONSENTIMIENTO INFORMADO -->
     <div id="consent-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 modal-backdrop no-print">
         <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-4xl h-[90vh] flex flex-col overflow-hidden">
             <div class="bg-slate-900 text-white p-4 flex items-center justify-between shrink-0">
@@ -474,12 +479,11 @@
                 </button>
             </div>
 
-            <!-- Visor embebido de PDF -->
             <div class="p-4 bg-slate-100 flex-grow overflow-hidden flex flex-col">
                 <object data="consentimiento informado.pdf" type="application/pdf" class="w-full h-full rounded-lg border border-slate-300">
                     <iframe src="consentimiento informado.pdf" class="w-full h-full rounded-lg border border-slate-300">
                         <p class="p-4 text-slate-600 text-center text-sm">
-                            Su navegador no soporta la visualización directa de archivos PDF. 
+                            Su navegador no soporta la visualización directa de archivos PDF.
                             <a href="consentimiento informado.pdf" target="_blank" class="text-sky-600 underline font-semibold">Haga clic aquí para descargar y leer el consentimiento informado.</a>
                         </p>
                     </iframe>
@@ -513,12 +517,62 @@
                 </button>
             </div>
             <div class="p-6 space-y-4 text-sm text-slate-700">
-                <p><strong>En Android:</strong> Ve a Ajustes > Bienestar Digital y controles parentales.</p>
-                <p><strong>En iPhone (iOS):</strong> Ve a Ajustes > Tiempo en Pantalla.</p>
+                <p><strong>En Android:</strong> Ve a Ajustes &gt; Bienestar Digital y controles parentales.</p>
+                <p><strong>En iPhone (iOS):</strong> Ve a Ajustes &gt; Tiempo en Pantalla.</p>
             </div>
             <div class="bg-slate-50 p-4 border-t border-slate-200 flex justify-end">
                 <button type="button" onclick="closeGuideModal()" class="bg-slate-800 text-white text-xs font-semibold px-5 py-2.5 rounded-xl">Entendido</button>
             </div>
+        </div>
+    </div>
+
+    <!-- MODAL ACCESO POR CLAVE A CARPETA DE RESPUESTAS -->
+    <div id="vault-login-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 modal-backdrop no-print">
+        <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-md overflow-hidden">
+            <div class="bg-slate-900 text-white p-4 flex items-center justify-between">
+                <h3 class="font-bold text-sm flex items-center gap-2">
+                    <i data-lucide="lock" class="w-4 h-4 text-indigo-400"></i>
+                    Carpeta Protegida de Respuestas
+                </h3>
+                <button type="button" onclick="closeVaultLoginModal()" class="text-slate-400 hover:text-white">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <form onsubmit="event.preventDefault(); unlockVault();" class="p-6 space-y-4">
+                <p class="text-xs text-slate-600">Ingrese la clave de acceso del equipo de investigación para consultar los registros guardados en este dispositivo.</p>
+                <div>
+                    <label for="vaultPasswordInput" class="block text-xs font-semibold text-slate-700 mb-1">Clave de acceso</label>
+                    <input type="password" id="vaultPasswordInput" required placeholder="Ingrese la clave..." class="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500">
+                    <p id="vault-error-msg" class="text-xs text-rose-600 font-medium mt-1 hidden">Clave incorrecta. Intente nuevamente.</p>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeVaultLoginModal()" class="px-4 py-2 text-xs font-medium text-slate-600 bg-slate-100 rounded-lg">Cancelar</button>
+                    <button type="submit" class="px-4 py-2 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg cursor-pointer">Abrir Carpeta</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL CONTENIDO DE LA CARPETA PROTEGIDA -->
+    <div id="vault-panel-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 modal-backdrop no-print">
+        <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-3xl max-h-[88vh] flex flex-col overflow-hidden">
+            <div class="bg-slate-900 text-white p-4 flex items-center justify-between shrink-0">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="folder-open" class="w-5 h-5 text-emerald-400"></i>
+                    <h3 class="font-bold text-sm sm:text-base">Carpeta Interna: Respuestas Registradas (<span id="vault-count">0</span>)</h3>
+                </div>
+                <button type="button" onclick="closeVaultPanelModal()" class="text-slate-400 hover:text-white">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+            <div class="p-4 bg-slate-50 border-b border-slate-200 flex flex-wrap gap-2 justify-between items-center shrink-0">
+                <div class="flex flex-wrap gap-2">
+                    <button type="button" onclick="exportVaultJSON()" class="bg-sky-700 hover:bg-sky-800 text-white text-xs font-semibold px-3 py-2 rounded-lg cursor-pointer">Exportar JSON</button>
+                    <button type="button" onclick="clearVaultRecords()" class="bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold px-3 py-2 rounded-lg cursor-pointer">Vaciar carpeta</button>
+                </div>
+                <span class="text-[11px] text-slate-500">Almacenamiento local del navegador</span>
+            </div>
+            <div id="vault-records-list" class="p-4 overflow-y-auto space-y-3 flex-grow text-xs"></div>
         </div>
     </div>
 
@@ -531,6 +585,15 @@
 
     <!-- Scripts -->
     <script>
+        // ==========================================================
+        // CONFIGURACIÓN DE ENVÍO, WHATSAPP, ONEDRIVE/WEBHOOK Y CLAVE
+        // ==========================================================
+        const RECIPIENT_EMAIL = "kathyarequena8@gmail.com";
+        const WHATSAPP_NUMBER = ""; // Opcional: coloca código de país + número sin '+' ni espacios, ej. "51987654321"
+        const WEBHOOK_URL = "";     // Opcional: pega aquí tu URL de Power Automate (OneDrive), Google Apps Script o EmailJS webhook
+        const ADMIN_PASSWORD = "CUCRA2026"; // Cambia esta clave por la clave secreta de tu carpeta
+        const VAULT_STORAGE_KEY = "cucra24_vault_records_v1";
+
         const questionsCUCRA = [
             { id: 1, dim: 1, text: "1. Siento la necesidad constante de revisar mi celular durante el día." },
             { id: 2, dim: 1, text: "2. Utilizo el celular por más tiempo del que tenía planificado inicialmente." },
@@ -568,6 +631,9 @@
 
         let currentSection = 1;
         let isEligible = false;
+        let lastSubmissionData = null;
+        let lastPdfBlob = null;
+        let lastPdfFilename = "";
 
         window.addEventListener('DOMContentLoaded', () => {
             renderQuestions();
@@ -605,17 +671,19 @@
             });
         }
 
-        function openConsentModal() { 
-            document.getElementById('consent-modal').classList.remove('hidden'); 
+        function openConsentModal() {
+            document.getElementById('consent-modal').classList.remove('hidden');
         }
 
-        function closeConsentModal() { document.getElementById('consent-modal').classList.add('hidden'); }
+        function closeConsentModal() {
+            document.getElementById('consent-modal').classList.add('hidden');
+        }
 
         function confirmConsentRead() {
-            // Descargar el PDF cargado automáticamente
             const downloadLink = document.createElement('a');
             downloadLink.href = 'consentimiento informado.pdf';
             downloadLink.download = 'consentimiento informado.pdf';
+            downloadLink.target = '_blank';
             document.body.appendChild(downloadLink);
             downloadLink.click();
             document.body.removeChild(downloadLink);
@@ -721,8 +789,91 @@
         function openGuideModal() { document.getElementById('guide-modal').classList.remove('hidden'); }
         function closeGuideModal() { document.getElementById('guide-modal').classList.add('hidden'); }
 
-        function finalizeAndSubmit() {
+        function buildPdfTemplateFromRecord(record) {
+            document.getElementById('pdf-name').innerText = record.name;
+            document.getElementById('pdf-age').innerText = record.age;
+            document.getElementById('pdf-gender').innerText = record.gender;
+            document.getElementById('pdf-cycle').innerText = `${record.cycle}° Ciclo`;
+            document.getElementById('pdf-phone').innerText = record.phone;
+            document.getElementById('pdf-email').innerText = record.email;
+            document.getElementById('pdf-use-today').innerText = `${record.hrsToday} horas y ${record.minsToday} minutos`;
+            document.getElementById('pdf-use-week').innerText = `${record.hrsWeek} horas y ${record.minsWeek} minutos`;
+
+            const pdfAnswers = document.getElementById('pdf-answers-list');
+            pdfAnswers.innerHTML = '';
+
+            questionsCUCRA.forEach(q => {
+                const valNum = record.answers[q.id];
+                const valText = scaleMap[valNum] || '';
+                pdfAnswers.innerHTML += `
+                    <div class="p-2.5 rounded bg-slate-50 border border-slate-200">
+                        <p class="font-medium text-slate-800">${q.text}</p>
+                        <p class="text-sky-800 font-bold mt-1">✓ Respuesta seleccionada: <span class="underline">${valNum} - ${valText}</span></p>
+                    </div>
+                `;
+            });
+        }
+
+        async function generatePdfBlobAndSave(record) {
+            buildPdfTemplateFromRecord(record);
+            const element = document.getElementById('pdf-template');
+            element.classList.remove('hidden');
+
+            const safeName = record.name.trim().replace(/\s+/g, '_').replace(/[^\w\-]/g, '');
+            const filename = `CUCRA24_Respuesta_${safeName || 'Participante'}.pdf`;
+
+            const opt = {
+                margin: 10,
+                filename: filename,
+                image: { type: 'jpeg', quality: 0.95 },
+                html2canvas: { scale: 2, useCORS: true },
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            };
+
+            const worker = html2pdf().set(opt).from(element);
+            const pdfBlob = await worker.outputPdf('blob');
+            await worker.save();
+            element.classList.add('hidden');
+
+            lastPdfBlob = pdfBlob;
+            lastPdfFilename = filename;
+            return { pdfBlob, filename };
+        }
+
+        async function sendToWebhookIfConfigured(record, pdfBlob, filename) {
+            if (!WEBHOOK_URL) return false;
+            try {
+                const base64Pdf = await blobToBase64(pdfBlob);
+                const res = await fetch(WEBHOOK_URL, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        recipientEmail: RECIPIENT_EMAIL,
+                        filename,
+                        pdfBase64: base64Pdf,
+                        record
+                    })
+                });
+                return res.ok;
+            } catch (err) {
+                console.warn("Webhook no enviado:", err);
+                return false;
+            }
+        }
+
+        function blobToBase64(blob) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onloadend = () => resolve(String(reader.result).split(",")[1] || "");
+                reader.onerror = reject;
+                reader.readAsDataURL(blob);
+            });
+        }
+
+        async function finalizeAndSubmit() {
+            const submitBtn = document.getElementById('btn-submit-survey');
             let allAnswered = true;
+            let answers = {};
             let summaryText = "RESPUESTAS CUESTIONARIO CUCRA-24 (DESARROLLO ÍNTEGRO):\n\n";
 
             questionsCUCRA.forEach(q => {
@@ -732,6 +883,7 @@
                 } else {
                     const valNum = sel.value;
                     const valText = scaleMap[valNum];
+                    answers[q.id] = valNum;
                     summaryText += `${q.text}\n   -> Respuesta: ${valNum} (${valText})\n\n`;
                 }
             });
@@ -751,78 +903,200 @@
                 return;
             }
 
-            const name = document.getElementById('fullName').value;
-            const age = document.getElementById('age').value;
-            const gender = document.getElementById('gender').value;
-            const cycle = document.getElementById('academicCycle').value;
-            const phone = document.getElementById('phoneNumber').value;
-            const email = document.getElementById('userEmail').value;
+            submitBtn.disabled = true;
+            submitBtn.innerText = "Generando PDF y guardando...";
 
-            // Rellenar Plantilla PDF con Cuestionario Íntegro
-            document.getElementById('pdf-name').innerText = name;
-            document.getElementById('pdf-age').innerText = age;
-            document.getElementById('pdf-gender').innerText = gender;
-            document.getElementById('pdf-cycle').innerText = `${cycle}° Ciclo`;
-            document.getElementById('pdf-phone').innerText = phone;
-            document.getElementById('pdf-email').innerText = email;
-            document.getElementById('pdf-use-today').innerText = `${hrsToday} horas y ${minsToday} minutos`;
-            document.getElementById('pdf-use-week').innerText = `${hrsWeek} horas y ${minsWeek} minutos`;
-
-            const pdfAnswers = document.getElementById('pdf-answers-list');
-            pdfAnswers.innerHTML = '';
-
-            questionsCUCRA.forEach(q => {
-                const valNum = document.querySelector(`input[name="q_${q.id}"]:checked`).value;
-                const valText = scaleMap[valNum];
-
-                pdfAnswers.innerHTML += `
-                    <div class="p-2.5 rounded bg-slate-50 border border-slate-200">
-                        <p class="font-medium text-slate-800">${q.text}</p>
-                        <p class="text-sky-800 font-bold mt-1">✓ Respuesta seleccionada: <span class="underline">${valNum} - ${valText}</span></p>
-                    </div>
-                `;
-            });
-
-            // Generar PDF y Descargar
-            const element = document.getElementById('pdf-template');
-            element.classList.remove('hidden');
-
-            const opt = {
-                margin:       10,
-                filename:     `CUCRA24_Respuesta_${name.replace(/\s+/g, '_')}.pdf`,
-                image:        { type: 'jpeg', quality: 0.98 },
-                html2canvas:  { scale: 2 },
-                jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            const record = {
+                timestamp: new Date().toISOString(),
+                name: document.getElementById('fullName').value,
+                age: document.getElementById('age').value,
+                gender: document.getElementById('gender').value,
+                cycle: document.getElementById('academicCycle').value,
+                phone: document.getElementById('phoneNumber').value,
+                email: document.getElementById('userEmail').value,
+                hrsToday,
+                minsToday,
+                hrsWeek,
+                minsWeek,
+                answers,
+                summaryText
             };
 
-            html2pdf().set(opt).from(element).save().then(() => {
-                element.classList.add('hidden');
-            });
+            lastSubmissionData = record;
+            saveRecordToVault(record);
 
-            // Preparar envío automático al correo kathyarequena8@gmail.com
-            const recipientEmail = "kathyarequena8@gmail.com";
-            const mailSubject = encodeURIComponent(`CUESTIONARIO CUCRA-24 COMPLETADO - ${name}`);
-            const mailBody = encodeURIComponent(
-                `INVESTIGACIÓN CUCRA-24 - NUEVA RESPUESTA REGISTRADA\n\n` +
-                `DATOS SOCIODEMOGRÁFICOS:\n` +
-                `• Nombres y Apellidos: ${name}\n` +
-                `• Edad: ${age} años\n` +
-                `• Sexo: ${gender}\n` +
-                `• Ciclo de estudio: ${cycle}° Ciclo\n` +
-                `• Celular: ${phone}\n` +
-                `• Correo del participante: ${email}\n\n` +
-                `REGISTRO DE TIEMPO DE USO:\n` +
-                `• Uso el día de hoy: ${hrsToday}h ${minsToday}m\n` +
-                `• Uso en la semana: ${hrsWeek}h ${minsWeek}m\n\n` +
-                `--------------------------------------------------\n` +
-                summaryText
-            );
+            let synced = false;
+            try {
+                const { pdfBlob, filename } = await generatePdfBlobAndSave(record);
+                synced = await sendToWebhookIfConfigured(record, pdfBlob, filename);
+            } catch (e) {
+                console.error("Error al generar PDF:", e);
+            }
 
-            // Activar envío mediante el cliente de correo
-            window.location.href = `mailto:${recipientEmail}?subject=${mailSubject}&body=${mailBody}`;
+            const statusEl = document.getElementById('sync-status-msg');
+            if (synced) {
+                statusEl.innerText = "✓ Enviado automáticamente al servidor/carpeta configurada.";
+            } else {
+                statusEl.innerText = "✓ Guardado en la carpeta interna de la app y PDF listo para descargar o compartir.";
+            }
 
-            // Enviar inmediatamente a la vista de "Gracias por participar"
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = `<i data-lucide="send" class="w-5 h-5"></i><span>Finalizar y enviar</span>`;
+            lucide.createIcons();
+
             showThanksView();
+        }
+
+        function buildShortSummary(record) {
+            return (
+                `CUESTIONARIO CUCRA-24 COMPLETADO\n` +
+                `Participante: ${record.name}\n` +
+                `Edad: ${record.age} | Sexo: ${record.gender} | Ciclo: ${record.cycle}°\n` +
+                `Celular: ${record.phone} | Correo: ${record.email}\n` +
+                `Uso hoy: ${record.hrsToday}h ${record.minsToday}m | Uso semana: ${record.hrsWeek}h ${record.minsWeek}m\n` +
+                `Ítems respondidos: 24/24`
+            );
+        }
+
+        async function sharePdfNative() {
+            if (!lastPdfBlob || !lastPdfFilename) {
+                alert("Primero debe completar el cuestionario para generar el PDF.");
+                return;
+            }
+            const file = new File([lastPdfBlob], lastPdfFilename, { type: "application/pdf" });
+            if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                try {
+                    await navigator.share({
+                        title: "Reporte CUCRA-24",
+                        text: buildShortSummary(lastSubmissionData),
+                        files: [file]
+                    });
+                } catch (err) {
+                    console.log("Compartir cancelado o no soportado:", err);
+                }
+            } else {
+                downloadCurrentPdf();
+                alert("En este navegador se descargó el PDF; puedes adjuntarlo manualmente desde WhatsApp o Correo.");
+            }
+        }
+
+        function sendViaWhatsApp() {
+            if (!lastSubmissionData) return;
+            const text = encodeURIComponent(buildShortSummary(lastSubmissionData));
+            const url = WHATSAPP_NUMBER
+                ? `https://wa.me/${WHATSAPP_NUMBER}?text=${text}`
+                : `https://wa.me/?text=${text}`;
+            window.open(url, "_blank", "noopener,noreferrer");
+        }
+
+        function downloadCurrentPdf() {
+            if (!lastPdfBlob || !lastPdfFilename) return;
+            const url = URL.createObjectURL(lastPdfBlob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = lastPdfFilename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 3000);
+        }
+
+        function openMailFallback() {
+            if (!lastSubmissionData) return;
+            const subject = encodeURIComponent(`CUESTIONARIO CUCRA-24 COMPLETADO - ${lastSubmissionData.name}`);
+            const body = encodeURIComponent(buildShortSummary(lastSubmissionData));
+            window.location.href = `mailto:${RECIPIENT_EMAIL}?subject=${subject}&body=${body}`;
+        }
+
+        // ==========================================================
+        // CARPETA PROTEGIDA POR CLAVE (LOCALSTORAGE)
+        // ==========================================================
+        function getVaultRecords() {
+            try {
+                return JSON.parse(localStorage.getItem(VAULT_STORAGE_KEY) || "[]");
+            } catch {
+                return [];
+            }
+        }
+
+        function saveRecordToVault(record) {
+            const records = getVaultRecords();
+            records.unshift(record);
+            localStorage.setItem(VAULT_STORAGE_KEY, JSON.stringify(records));
+        }
+
+        function openVaultLoginModal() {
+            document.getElementById('vaultPasswordInput').value = '';
+            document.getElementById('vault-error-msg').classList.add('hidden');
+            document.getElementById('vault-login-modal').classList.remove('hidden');
+        }
+
+        function closeVaultLoginModal() {
+            document.getElementById('vault-login-modal').classList.add('hidden');
+        }
+
+        function unlockVault() {
+            const inputVal = document.getElementById('vaultPasswordInput').value;
+            if (inputVal === ADMIN_PASSWORD) {
+                closeVaultLoginModal();
+                renderVaultPanel();
+                document.getElementById('vault-panel-modal').classList.remove('hidden');
+            } else {
+                document.getElementById('vault-error-msg').classList.remove('hidden');
+            }
+        }
+
+        function closeVaultPanelModal() {
+            document.getElementById('vault-panel-modal').classList.add('hidden');
+        }
+
+        function renderVaultPanel() {
+            const records = getVaultRecords();
+            document.getElementById('vault-count').innerText = records.length;
+            const listEl = document.getElementById('vault-records-list');
+
+            if (records.length === 0) {
+                listEl.innerHTML = `<p class="text-slate-500 text-center py-8">Aún no hay registros guardados en esta carpeta.</p>`;
+                return;
+            }
+
+            listEl.innerHTML = records.map((rec, idx) => `
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <p class="font-bold text-slate-900">${rec.name} <span class="font-normal text-slate-500">(${rec.age} años, ${rec.cycle}° ciclo)</span></p>
+                        <p class="text-slate-600">Correo: ${rec.email} | Cel: ${rec.phone}</p>
+                        <p class="text-slate-500 text-[11px]">Hoy: ${rec.hrsToday}h ${rec.minsToday}m | Semana: ${rec.hrsWeek}h ${rec.minsWeek}m | ${new Date(rec.timestamp).toLocaleString()}</p>
+                    </div>
+                    <button type="button" onclick="downloadPdfFromVault(${idx})" class="bg-sky-700 hover:bg-sky-800 text-white text-xs font-semibold px-3 py-2 rounded-lg shrink-0 cursor-pointer">
+                        Generar PDF
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        async function downloadPdfFromVault(index) {
+            const records = getVaultRecords();
+            const rec = records[index];
+            if (!rec) return;
+            await generatePdfBlobAndSave(rec);
+        }
+
+        function exportVaultJSON() {
+            const records = getVaultRecords();
+            const blob = new Blob([JSON.stringify(records, null, 2)], { type: "application/json" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = `CUCRA24_Respuestas_${new Date().toISOString().slice(0, 10)}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function clearVaultRecords() {
+            if (confirm("¿Seguro que desea vaciar todos los registros guardados en este dispositivo?")) {
+                localStorage.removeItem(VAULT_STORAGE_KEY);
+                renderVaultPanel();
+            }
         }
 
         function showThanksView() {
